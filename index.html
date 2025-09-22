@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicology - Dance Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        /* Header Styles */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background-color: rgb(63, 61, 61);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-nav {
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: #fdfcfc;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .search-icon {
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 20px;
+        }
+        
+        .search-icon:hover {
+            color: #4caf50;
+            transform: scale(1.1);
+        }
+        
+        .nav-link:hover {
+            color: #ff8c00;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ff8c00;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .logo {
+            height: 40px;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+            color: white;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        @media (max-width: 992px) {
+            .navbar-nav {
+                gap: 15px;
+                padding-top: 20px;
+            }
+            .search-container {
+                padding-top: 15px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                margin-top: 10px;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: url('boy\ 3.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            padding: 0 20px;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 90px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+        
+        .hero-text {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        
+        .yellow-btn {
+            background-color: #e75a09;
+            color: #f8f5f5;
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.2rem;
+        }
+        
+        .yellow-btn:hover {
+            background-color: #f56b1e;
+            transform: translateY(-3px);
+        }
+
+        /* Dance Tour Section */
+        .dance-tour-section {
+            background-color: #f85c06;
+            padding: 100px 0;
+            color: white;
+        }
+        
+        .section-title {
+            font-size: 90px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+        
+        .tour-card {
+            background-color: rgb(22, 21, 21);
+            color: white;
+            height: 100%;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .tour-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .tour-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .tour-card-body {
+            padding: 25px;
+        }
+        
+        .tour-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background-color: #333;
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .pricing-card {
+            background-color: #f85c06;
+            border-radius: 5px;
+            padding: 20px;
+            height: 100%;
+            text-align: center;
+        }
+        
+        .pricing-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .price-btn {
+            background-color: #7e7676;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .price-btn:hover {
+            background-color: #555;
+            transform: translateY(-3px);
+        }
+
+        /* Dance Features Section */
+        .dance-feature {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .dance-feature-img {
+            flex: 1;
+        }
+        
+        .dance-feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .dance-feature-content {
+            flex: 1;
+            background-color: #f85c06;
+            color: white;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .feature-title {
+            padding-left: 20px;
+            font-size: 60px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .dance-feature {
+                flex-direction: column;
+            }
+            
+            .dance-feature-content {
+                padding: 60px 30px;
+            }
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 100px 0;
+            text-align: center;
+            background-color:#333;
+            color: white;
+        }
+        
+        .stats-title {
+            font-size: 70px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+        
+        .stats-subtitle {
+            font-size: 20px;
+            margin-bottom: 80px;
+            color:white;
+        }
+        
+        .stat-number {
+            font-size: 70px;
+            font-weight: 800;
+            color:white;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 30px;
+            color: #333;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background-image: url('boy.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .quote-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 102, 0, 0.7);
+        }
+        
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .quote-text {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .quote-author {
+            font-size: 80px;
+            font-weight: 800;
+        }
+
+        /* Subscribe Section */
+        .subscribe-section {
+            background-color: #f85c06;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .subscribe-title {
+            font-size: 50px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .subscribe-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+        
+        .subscribe-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 0 5px 5px 0;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: rgba(255,255,255,0.3);
+            margin: 50px auto;
+            max-width: 1200px;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #131111;
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #f0e6db;
+        }
+        
+        .footer-about {
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icon {
+            color: #e7e1da;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: #f85c06;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 15px;
+        }
+        
+        .footer-link a {
+            color: #f8f0f0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-link a:hover {
+            color: #f85c06;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 60px;
+            }
+            
+            .section-title, .stats-title {
+                font-size: 60px;
+            }
+            
+            .quote-author {
+                font-size: 60px;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+            }
+            
+            .subscribe-input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .subscribe-btn {
+                border-radius: 5px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container-fluid">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="#">
+                        <img src="Vector Smart Object (Double Click to Edit) (3).png" alt="Musicology Logo" class="logo">
+                    </a>
+                    
+                    <!-- Mobile Toggle Button -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    
+                    <!-- Navigation Menu -->
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Product</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Promo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Contact</a>
+                            </li>
+                        </ul>
+                        
+                        <!-- Search Icon -->
+                        <div class="search-container ms-3">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">TITLE HERE</h2>
+                <p class="hero-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                <button class="yellow-btn">REGISTER NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dance Tour Section -->
+    <section class="dance-tour-section">
+        <div class="container">
+            <h1 class="section-title text-center">DANCE TOUR</h1>
+            <p class="section-subtitle text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="tour-card">
+                        <img src="Place Your Image Here (Double Click to Edit) (1).png" alt="America">
+                        <div class="tour-card-body">
+                            <h3 class="tour-card-title">AMERICA</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="tour-card">
+                        <img src="3390959 (1).png" alt="Asia">
+                        <div class="tour-card-body">
+                            <h3 class="tour-card-title">ASIA</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="tour-card">
+                        <img src="boy.png" alt="Australia">
+                        <div class="tour-card-body">
+                            <h3 class="tour-card-title">AUSTRALIA</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <h1 class="section-title text-center">PRICING</h1>
+            <p class="section-subtitle text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <img src="Place Your Image Here (Double Click to Edit) (2).png" alt="Basic">
+                        <h3>BASIC</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        <button class="price-btn">$150.00</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <img src="Place Your Image Here (Double Click to Edit) (2).png" alt="Professional">
+                        <h3>PROFESSIONAL</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        <button class="price-btn">$200.00</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <img src="Place Your Image Here (Double Click to Edit) (2).png" alt="Ultimate">
+                        <h3>ULTIMATE</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        <button class="price-btn">$250.00</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dance Features Section -->
+    <div class="container-fluid p-0">
+        <!-- Amazing Dance Feature -->
+        <div class="row g-0 dance-feature">
+            <div class="col-lg-6 dance-feature-img">
+                <img src="Place Your Image Here (Double Click to Edit)19.png" alt="Amazing Dance" >
+            </div>
+            <div class="col-lg-6 dance-feature-content">
+                <h1 class="feature-title">AMAZING DANCE</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                <button class="yellow-btn mt-4">READ MORE</button>
+            </div>
+        </div>
+        
+        <!-- Best Dance Feature -->
+        <div class="row g-0 dance-feature">
+            <div class="col-lg-6 dance-feature-content order-lg-1 order-2">
+                <h1 class="feature-title">BEST DANCE</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+                <button class="yellow-btn mt-4">READ MORE</button>
+            </div>
+            <div class="col-lg-6 dance-feature-img order-lg-2 order-1">
+                <img src="boy.png" alt="Best Dance" >
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h1 class="stats-title">OUR STATISTICS</h1>
+            <p class="stats-subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+            
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="stat-number">1240+</div>
+                    <div class="stat-label">Club</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Active Member</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">Community</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-overlay"></div>
+        <div class="quote-content">
+            <p class="quote-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+            <h1 class="quote-author">HERBERT SIMON</h1>
+        </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section">
+        <div class="container">
+            <h1 class="subscribe-title">SUBSCRIBE</h1>
+            <p class="section-subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.</p>
+            
+            <form class="subscribe-form">
+                <input type="email" class="subscribe-input" placeholder="Your Email">
+                <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5">
+                    <h2 class="footer-title">MUSICOLOGY</h2>
+                    <p class="footer-about">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at dignissim nunc, id maximus ex. Etiam nec dignissim elit, at dignissim enim.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h2 class="footer-title">ABOUT</h2>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#">History</a></li>
+                        <li class="footer-link"><a href="#">Our Team</a></li>
+                        <li class="footer-link"><a href="#">Brand Guidelines</a></li>
+                        <li class="footer-link"><a href="#">Terms & Condition</a></li>
+                        <li class="footer-link"><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h2 class="footer-title">SERVICES</h2>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#">How to Order</a></li>
+                        <li class="footer-link"><a href="#">Our Product</a></li>
+                        <li class="footer-link"><a href="#">Order Status</a></li>
+                        <li class="footer-link"><a href="#">Promo</a></li>
+                        <li class="footer-link"><a href="#">Payment Method</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h2 class="footer-title">OTHER</h2>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#">Contact Us</a></li>
+                        <li class="footer-link"><a href="#">Help</a></li>
+                        <li class="footer-link"><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Musicology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Optional: Add search functionality -->
+    <script>
+        document.querySelector('.search-icon').addEventListener('click', function() {
+            // Replace with your search functionality
+            alert('Search functionality would go here');
+            // Or uncomment to create an expanding search bar:
+            /*
+            const searchContainer = this.parentElement;
+            if (!searchContainer.querySelector('input')) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.placeholder = 'Search...';
+                input.className = 'form-control ms-2';
+                searchContainer.appendChild(input);
+                input.focus();
+            }
+            */
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
